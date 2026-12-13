@@ -6,6 +6,7 @@
     aifeed show            print a day's feed as Markdown or JSON (for agents and pipes)
     aifeed check-sources   fetch every source once and report what works
     aifeed models          list the free models OpenRouter offers today
+    aifeed schedule install   run it every day at 09:00 (Windows Task Scheduler, or cron lines)
 """
 
 from __future__ import annotations
@@ -18,7 +19,7 @@ import webbrowser
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from . import __version__
+from . import __version__, schedule
 from .config import init_home, load_settings
 from .fetch import fetch_source
 from .http import get_json
@@ -45,8 +46,15 @@ def cmd_init(args) -> int:
 
 def cmd_run(args) -> int:
     settings = _settings(args)
+    if args.log_file:
+        Path(args.log_file).parent.mkdir(parents=True, exist_ok=True)
+        handler = logging.FileHandler(args.log_file, encoding="utf-8")
+        handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
+        logging.getLogger().addHandler(handler)
+        logging.getLogger().setLevel(logging.INFO)
     today = date.fromisoformat(args.date) if args.date else None
     result = run_daily(settings, today=today, force=args.force, offline=args.offline)
+    logging.getLogger("ai_daily_feed").info(result.message)
     print(result.message)
     if result.status == "done":
         print(f"Open: {settings.output_dir / 'index.html'}")
@@ -111,6 +119,18 @@ def cmd_models(args) -> int:
     return 0
 
 
+def cmd_schedule(args) -> int:
+    settings = _settings(args)
+    if args.action == "remove":
+        return schedule.remove(dry_run=args.dry_run)
+    try:
+        time = schedule.validate_time(args.time)
+    except ValueError as exc:
+        print(exc, file=sys.stderr)
+        return 2
+    return schedule.install(time, settings.home, dry_run=args.dry_run)
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="aifeed", description="A lightweight daily AI news feed.")
     p.add_argument("--version", action="version", version=f"ai-daily-feed {__version__}")
@@ -125,6 +145,7 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--offline", action="store_true", help="skip the LLM; use source text only")
     r.add_argument("--open", action="store_true", help="open the feed in the browser afterwards")
     r.add_argument("--date", help="feed date to write, YYYY-MM-DD (default: today)")
+    r.add_argument("--log-file", help="also write progress to this file (used by the scheduler)")
     r.set_defaults(func=cmd_run)
 
     sub.add_parser("open", help="open the newest feed in the browser").set_defaults(func=cmd_open)
@@ -138,6 +159,12 @@ def build_parser() -> argparse.ArgumentParser:
     c = sub.add_parser("check-sources", help="fetch each source once and report")
     c.add_argument("--hours", type=int, default=48, help="look-back window (default 48)")
     c.set_defaults(func=cmd_check_sources)
+
+    sc = sub.add_parser("schedule", help="run the feed every day (Windows Task Scheduler or cron)")
+    sc.add_argument("action", choices=["install", "remove"])
+    sc.add_argument("--time", default="09:00", help="daily time, HH:MM (default 09:00)")
+    sc.add_argument("--dry-run", action="store_true", help="print what would be set up, change nothing")
+    sc.set_defaults(func=cmd_schedule)
 
     m = sub.add_parser("models", help="list OpenRouter models (free ones by default)")
     m.add_argument("--all", action="store_true", help="include paid models")

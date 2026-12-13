@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Example weblog</title>
+  <entry>
+    <title>Using agents to refactor a codebase</title>
+    <link href="https://blog.example.org/2026/Dec/12/agents/" rel="alternate"/>
+    <published>2026-12-12T08:30:00+00:00</published>
+    <author><name>Sam Writer</name></author>
+    <summary type="html">&lt;p&gt;Notes on running coding agents in a loop.&lt;/p&gt;</summary>
+  </entry>
+</feed>

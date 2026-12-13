@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Example AI blog</title>
+    <item>
+      <title>Introducing Model X: a faster open model</title>
+      <link>https://example.com/blog/model-x?utm_source=rss</link>
+      <pubDate>Fri, 11 Dec 2026 15:00:00 GMT</pubDate>
+      <dc:creator>Jane Doe</dc:creator>
+      <description>&lt;p&gt;Model X is &lt;b&gt;twice as fast&lt;/b&gt; as Model W.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>An old post</title>
+      <link>https://example.com/blog/old</link>
+      <pubDate>Mon, 01 Jan 2024 10:00:00 GMT</pubDate>
+      <description>Old news.</description>
+    </item>
+    <item>
+      <title>No date post</title>
+      <link>https://example.com/blog/nodate</link>
+      <description>Undated.</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,110 @@
+# Sources for ai-daily-feed.
+#
+# Copy this file next to your config and edit it to add, remove or tune sources.
+# `aifeed check-sources` fetches each one and reports whether it works.
+#
+# type:  rss | hf_trending | hf_papers | openrouter_models | hn | github
+# hint:  the section an item most likely belongs to; the LLM can move it.
+#        news | models | local | tools | agents | papers
+
+# --- Daily roundups and practitioner blogs -------------------------------------
+
+[[source]]
+name = "Smol AI News"
+type = "rss"
+url = "https://news.smol.ai/rss.xml"
+hint = "news"
+max_items = 10
+why = "Daily roundup of what AI Twitter, Discord and Reddit discussed; the best single daily source."
+
+[[source]]
+name = "Simon Willison"
+type = "rss"
+url = "https://simonwillison.net/atom/everything/"
+hint = "agents"
+max_items = 15
+why = "Frequent, hands-on posts on new models, tools and using LLMs and agents well."
+
+[[source]]
+name = "Latent Space"
+type = "rss"
+url = "https://www.latent.space/feed"
+hint = "agents"
+max_items = 5
+why = "AI engineering and agent practice from people building them."
+
+# --- Official lab blogs ----------------------------------------------------------
+
+[[source]]
+name = "OpenAI"
+type = "rss"
+url = "https://openai.com/news/rss.xml"
+hint = "models"
+max_items = 10
+why = "Official OpenAI releases."
+
+[[source]]
+name = "Google DeepMind"
+type = "rss"
+url = "https://deepmind.google/blog/rss.xml"
+hint = "models"
+max_items = 10
+why = "Official Google DeepMind releases (Gemini, Gemma)."
+
+[[source]]
+name = "Mistral AI"
+type = "rss"
+url = "https://mistral.ai/news/rss"
+hint = "models"
+max_items = 10
+why = "Official Mistral releases, often open-weight."
+
+[[source]]
+name = "Hugging Face Blog"
+type = "rss"
+url = "https://huggingface.co/blog/feed.xml"
+hint = "local"
+max_items = 10
+why = "Open models, libraries and how-to guides."
+
+# --- Data sources: what is actually new ---------------------------------------------
+
+[[source]]
+name = "OpenRouter new models"
+type = "openrouter_models"
+hint = "models"
+max_items = 25
+why = "Models newly callable through one API, with price and whether a free variant exists."
+
+[[source]]
+name = "Hugging Face trending"
+type = "hf_trending"
+hint = "local"
+max_items = 25
+max_age_days = 21
+why = "New open-weight models people are downloading now; the core of the local models section."
+
+[[source]]
+name = "Hugging Face Daily Papers"
+type = "hf_papers"
+hint = "papers"
+max_items = 15
+why = "A curated short list of papers instead of all of arXiv."
+
+[[source]]
+name = "Hacker News"
+type = "hn"
+hint = "tools"
+max_items = 25
+min_points = 60
+why = "AI launches and discussions developers actually upvoted."
+
+[[source]]
+name = "GitHub new AI repos"
+type = "github"
+hint = "tools"
+max_items = 20
+topics = ["llm", "ai-agents", "mcp", "local-llm"]
+min_stars = 30
+created_within_days = 14
+why = "New open-source AI tools and agent frameworks gaining stars."

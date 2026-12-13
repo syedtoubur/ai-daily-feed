@@ -52,14 +52,11 @@ def _rank_key(item: Item, tri: Triage) -> tuple:
 
 
 def _offline_try(item: Item) -> str:
+    """Without an LLM, only suggest a first step the data itself proves."""
     s = item.signals
     if s.get("model_id"):
         free = f" (free variant: {s['model_id']}:free)" if s.get("free_variant") else ""
         return f"Call it on OpenRouter as {s['model_id']}{free}"
-    if "huggingface.co/" in item.url and "/papers/" not in item.url:
-        return f"Model page: {item.url}"
-    if "github.com/" in item.url:
-        return f"Repo: {item.url}"
     return ""
 
 

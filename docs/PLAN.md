@@ -43,7 +43,7 @@ sources.toml ──► fetch ──► normalize ──► dedup (SQLite) ──
 - OS: Windows; Task Scheduler at 9 AM with catch-up.
 - LLM: OpenRouter free models; local models optional, never required.
 - Output: HTML + Markdown + JSON; no phone alert.
-- Repo: `ai-daily-feed`, private for now.
+- Repo: `ai-daily-feed`, public (portfolio project). A website built on the daily JSON may come later.
 - Language: English.
 - Agents: any model, plus `AGENTS.md` and JSON. MCP server is a possible later phase.
 - Topics: no extras.

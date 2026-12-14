@@ -47,9 +47,10 @@ def _since(store: Store, lookback_hours: int) -> datetime:
 
 
 def run_daily(settings: Settings, *, today: date | None = None, force: bool = False,
-              offline: bool = False, fetch: Fetcher = get,
+              offline: bool = False, fetch: Fetcher | None = None,
               transport: Transport | None = None) -> RunResult:
     today = today or date.today()
+    fetch = fetch or get
     out_dir = settings.output_dir
     today_json = out_dir / "feeds" / f"{today.isoformat()}.json"
     if today_json.exists() and not force:

@@ -36,11 +36,11 @@ sources.toml ──► fetch ──► normalize ──► dedup (SQLite) ──
 2. **LLM steps:** OpenAI-compatible client (stdlib), triage and section writing, model fallback, offline mode without an LLM.
 3. **Output:** JSON schema, Markdown and HTML renderers, archive index.
 4. **CLI and agent access:** `aifeed run | check-sources | show | open`, `AGENTS.md`, sample output in `examples/`.
-5. **Daily schedule:** Windows Task Scheduler (9 AM, catch up at next login if missed); cron and launchd notes for Linux/macOS.
+5. **Daily schedule:** `aifeed schedule install` registers a Windows Task Scheduler task at 9 AM with *start when available* (runs as soon as the PC is back on if it was off at 9); prints cron lines for Linux/macOS.
 
 ## Defaults agreed (2026-12-13)
 
-- OS: Windows; Task Scheduler at 9 AM with catch-up.
+- OS: Windows; Task Scheduler at 9 AM with catch-up when the PC was off.
 - LLM: OpenRouter free models; local models optional, never required.
 - Output: HTML + Markdown + JSON; no phone alert.
 - Repo: `ai-daily-feed`, public (portfolio project). A website built on the daily JSON may come later.

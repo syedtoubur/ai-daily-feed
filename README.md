@@ -33,6 +33,18 @@ On Windows the folder is `C:\Users\<you>\.ai-daily-feed`. Without a key the tool
 | `aifeed show` | Print a feed as Markdown or JSON (`--format json`, `--section agents`, `--date`). |
 | `aifeed check-sources` | Fetch every source once and report which work. |
 | `aifeed models` | List the free models OpenRouter offers today, newest first. |
+| `aifeed schedule install` | Run it every day at 09:00 (`--time 07:30` to change, `--dry-run` to preview, `remove` to undo). |
+
+## Run it every day
+
+```bash
+aifeed schedule install            # daily at 09:00
+```
+
+- **Windows:** creates a Task Scheduler task with *start when available*, so if the PC was off at 9 it runs as soon as it's back on. It uses `pythonw.exe`, so no window pops up, and writes progress to `~/.ai-daily-feed/data/run.log`.
+- **Linux and macOS:** prints two cron lines (daily, and 5 minutes after boot) for you to add with `crontab -e`.
+
+`aifeed run` skips when today's feed already exists, so an extra start never does extra work or spends extra model calls.
 
 ## How it works
 
@@ -99,5 +111,5 @@ Tests never touch the network: sources receive a `fetch` function and the LLM cl
 
 ## Roadmap
 
-- Daily schedule: Windows Task Scheduler at 9 AM, with a catch-up run at login if the PC was off.
 - Optional MCP server so coding agents can query the feed directly.
+- Optional phone notification with the day's top stories.

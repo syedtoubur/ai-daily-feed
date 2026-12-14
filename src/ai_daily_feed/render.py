@@ -79,12 +79,11 @@ def to_markdown(feed: dict[str, Any]) -> str:
             lines.append(f"*{' · '.join(meta)}*")
             lines.append("")
             if e["what"]:
-                lines.append(e["what"])
+                lines += [e["what"], ""]
             if e["why"]:
-                lines.append(f"**Why it matters:** {e['why']}")
+                lines += [f"**Why it matters:** {e['why']}", ""]
             if e["try"]:
-                lines.append(f"**Try it:** {e['try']}")
-            lines.append("")
+                lines += [f"**Try it:** {e['try']}", ""]
     stats = feed.get("stats", {})
     lines += ["---", f"_Generated {feed['generated_at']} · mode: {feed['mode']}"
               + (f" · models: {', '.join(feed['models'])}" if feed.get("models") else "")

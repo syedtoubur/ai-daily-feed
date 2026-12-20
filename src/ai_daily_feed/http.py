@@ -8,7 +8,7 @@ import urllib.error
 import urllib.request
 from typing import Any, Callable
 
-USER_AGENT = "ai-daily-feed/0.1 (+https://github.com/syedtoubur/ai-daily-feed)"
+USER_AGENT = "ai-daily-feed/0.1 (python-urllib)"
 
 # A fetcher takes a URL and returns the response body. Sources receive one as an
 # argument, which is what lets the tests swap in saved fixtures instead of the network.
